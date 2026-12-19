@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مؤقت — تايمر المذاكرة</title>
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="تايمر مذاكرة: مؤقت، ساعة إيقاف، منبه. يشتغل بدون إنترنت ويتثبت كبرنامج.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="banner" id="banner" hidden>
+  <span id="bannerText"></span>
+  <button class="btn primary sm" id="bannerOk">تم</button>
+</div>
+
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7.5V12l3 2"></path>
+        </svg>
+      </span>
+      <span class="brand-name">مؤقت المذاكرة</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost sm" id="installBtn" hidden>تثبيت على الجهاز</button>
+      <button class="btn ghost sm icon-only" id="miniBtn" title="تصغير لودجت صغير دائمًا فوق" aria-label="تصغير">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+          <rect x="12" y="12" width="7" height="4" rx="1" fill="currentColor" stroke="none"></rect>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="أوضاع المؤقت">
+    <button class="tab is-active" role="tab" data-tab="timer" aria-selected="true">مؤقت</button>
+    <button class="tab" role="tab" data-tab="stopwatch" aria-selected="false">ساعة إيقاف</button>
+    <button class="tab" role="tab" data-tab="alarm" aria-selected="false">منبه</button>
+  </nav>
+
+  <main>
+
+    <!-- ================= TIMER ================= -->
+    <section class="panel is-active" id="panel-timer" role="tabpanel">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-track" cx="120" cy="120" r="108"></circle>
+          <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="108"
+                  stroke-dasharray="678.58" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="digits" id="timerDigits" role="timer" aria-live="off">25:00</div>
+      </div>
+
+      <div class="presets" id="presets">
+        <button class="chip" data-min="5">٥ د</button>
+        <button class="chip" data-min="15">١٥ د</button>
+        <button class="chip is-active" data-min="25">٢٥ د</button>
+        <button class="chip" data-min="45">٤٥ د</button>
+        <button class="chip" data-min="60">ساعة</button>
+      </div>
+
+      <div class="adjust">
+        <button class="btn ghost sm" id="minusMin" aria-label="ناقص دقيقة">− دقيقة</button>
+        <span class="adjust-label" id="durationLabel">٢٥:٠٠</span>
+        <button class="btn ghost sm" id="plusMin" aria-label="زائد دقيقة">+ دقيقة</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="timerStart">ابدأ</button>
+        <button class="btn ghost" id="timerReset">تصفير</button>
+      </div>
+    </section>
+
+    <!-- ================= STOPWATCH ================= -->
+    <section class="panel" id="panel-stopwatch" role="tabpanel" hidden>
+      <div class="big-wrap">
+        <div class="digits digits-sw" id="swDigits" role="timer">00:00<span class="cs">.00</span></div>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="swStart">ابدأ</button>
+        <button class="btn ghost" id="swLap" disabled>لفة</button>
+        <button class="btn ghost" id="swReset">تصفير</button>
+      </div>
+      <ul class="laps" id="laps"></ul>
+    </section>
+
+    <!-- ================= ALARM ================= -->
+    <section class="panel" id="panel-alarm" role="tabpanel" hidden>
+      <div class="alarm-form">
+        <label class="field">
+          <span>الوقت</span>
+          <input type="time" id="alarmTime" value="07:00" step="60">
+        </label>
+        <label class="field grow">
+          <span>الاسم (اختياري)</span>
+          <input type="text" id="alarmLabel" placeholder="مذاكرة" maxlength="40">
+        </label>
+        <button class="btn primary" id="alarmAdd">إضافة منبه</button>
+      </div>
+      <ul class="alarm-list" id="alarmList"></ul>
+      <p class="empty" id="alarmEmpty">مفيش منبهات لسه. ضيف وقت فوق.</p>
+    </section>
+
+  </main>
+
+  <footer class="statusbar">
+    <span class="status" id="statusText">جاهز</span>
+    <button class="link-btn" id="notifyBtn">تشغيل الإشعارات</button>
+  </footer>
+</div>
+
+<!-- ============ MINI WIDGET (moves into Picture-in-Picture window) ============ -->
+<div class="mini" id="miniRoot" hidden>
+  <div class="mini-head">
+    <span class="mini-label" id="miniLabel">مؤقت</span>
+    <button class="mini-x" id="miniClose" title="إغلاق" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="mini-digits" id="miniDigits">25:00</div>
+  <div class="mini-controls">
+    <button class="mini-btn" id="miniToggle" aria-label="تشغيل/إيقاف">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+    </button>
+    <button class="mini-btn" id="miniReset" aria-label="تصفير">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
