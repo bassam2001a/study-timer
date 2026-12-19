@@ -1,4 +1,4 @@
-/* Study Timer — web app (v1.4.1)
+/* Study Timer — web app (v1.0.5)
    One engine: the control panel drives a display-only screen.
    Countdown, stopwatch and alarm. State survives reloads and works offline. */
 (() => {
@@ -294,6 +294,7 @@
         btn.href = (u && /^https?:\/\//.test(u)) ? u : 'updates/Study-Timer-Setup-' + v + '.exe';
         btn.textContent = 'Download for Windows — v' + v + (mb ? ' (' + mb + ' MB)' : '');
         ver.textContent = 'Version ' + v;
+        const wv = $('webVer'); if (wv) wv.textContent = 'v' + v;
         if (sub && mb) sub.textContent = 'Windows 10/11 · 64-bit · ' + mb + ' MB';
       })
       .catch(() => {});
