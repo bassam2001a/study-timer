@@ -1,193 +1,107 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مؤقت — تايمر المذاكرة</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Study Timer</title>
 <meta name="theme-color" content="#0b0a09">
-<meta name="description" content="تايمر مذاكرة: مؤقت، ساعة إيقاف، منبه. يشتغل بدون إنترنت ويتثبت كبرنامج.">
+<meta name="description" content="Study timer: countdown, stopwatch and alarm. Works offline and installs as an app.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=1.3.3">
+<link rel="stylesheet" href="styles.css?v=1.4.1">
 </head>
 <body>
-<div class="banner" id="banner" hidden>
-  <span id="bannerText"></span>
-  <button class="btn primary sm" id="bannerOk">تم</button>
-</div>
 
-<div class="app" id="app">
-
-  <header class="topbar">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 7.5V12l3 2"></path>
-        </svg>
-      </span>
-      <span class="brand-name">مؤقت المذاكرة</span>
-    </div>
-    <div class="top-actions">
-      <button class="btn ghost sm" id="installBtn" hidden>تثبيت على الجهاز</button>
-      <button class="btn ghost sm icon-only" id="miniBtn" title="تصغير لودجت صغير دائمًا فوق" aria-label="تصغير">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="14" rx="2"></rect>
-          <rect x="12" y="12" width="7" height="4" rx="1" fill="currentColor" stroke="none"></rect>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-
-  <!-- ================= WINDOWS APP DOWNLOAD ================= -->
-  <div class="dl" id="dlBar">
-    <div class="dl-meta">
-      <span class="dl-title">تطبيق ويندوز</span>
-      <span class="dl-ver" id="dlVer">Version 1.0.4</span>
-      <span class="dl-sub" id="dlSub">Windows 10/11 · 64-bit · 116 MB</span>
-    </div>
-    <a class="btn primary dl-btn" id="dlBtn"
-       href="https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.4/Study-Timer-Setup-1.0.4.exe" download>
-      Download for Windows — v1.0.4 (116 MB)
-    </a>
-  </div>
-
-  <nav class="tabs" role="tablist" aria-label="أوضاع المؤقت">
-    <button class="tab is-active" role="tab" data-tab="timer" aria-selected="true">مؤقت</button>
-    <button class="tab" role="tab" data-tab="stopwatch" aria-selected="false">ساعة إيقاف</button>
-    <button class="tab" role="tab" data-tab="alarm" aria-selected="false">منبه</button>
-  </nav>
-
-  <main>
-
-    <!-- ================= TIMER ================= -->
-    <section class="panel is-active" id="panel-timer" role="tabpanel">
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
-          <circle class="ring-track" cx="120" cy="120" r="108"></circle>
-          <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="108"
-                  stroke-dasharray="678.58" stroke-dashoffset="0"></circle>
-        </svg>
-        <div class="seg-row digits-seg" id="timerDigits" role="timer" aria-live="off"></div>
-      </div>
-
-      <div class="presets" id="presets">
-        <button class="chip" data-min="5">٥ د</button>
-        <button class="chip" data-min="15">١٥ د</button>
-        <button class="chip is-active" data-min="25">٢٥ د</button>
-        <button class="chip" data-min="45">٤٥ د</button>
-        <button class="chip" data-min="60">ساعة</button>
-      </div>
-
-      <!-- إدخال وقت مخصص -->
-      <div class="settime">
-        <div class="unit">
-          <input id="inH" type="number" inputmode="numeric" min="0" max="23" step="1" value="0" aria-label="ساعات">
-          <span>ساعة</span>
-        </div>
-        <span class="settime-colon">:</span>
-        <div class="unit">
-          <input id="inM" type="number" inputmode="numeric" min="0" max="59" step="1" value="25" aria-label="دقايق">
-          <span>دقيقة</span>
-        </div>
-        <span class="settime-colon">:</span>
-        <div class="unit">
-          <input id="inS" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="ثواني">
-          <span>ثانية</span>
-        </div>
-        <div class="settime-actions">
-          <button class="btn ghost sm" id="stepDown" aria-label="ناقص">−</button>
-          <button class="btn ghost sm" id="stepUp" aria-label="زائد">+</button>
-        </div>
-      </div>
-      <p class="hint">اكتب أي وقت تحبه فوق، أو دوس على المدة الجاهزة. الـ − و + بيعدّلوا دقيقة دقيقة.</p>
-
-      <div class="controls">
-        <button class="btn primary" id="timerStart">ابدأ</button>
-        <button class="btn ghost" id="timerReset">تصفير</button>
-      </div>
-    </section>
-
-    <!-- ================= STOPWATCH ================= -->
-    <section class="panel" id="panel-stopwatch" role="tabpanel" hidden>
-      <div class="big-wrap">
-        <div class="sw-display">
-          <div class="seg-row digits-sw" id="swDigits" role="timer"></div>
-          <div class="seg-row digits-sw cs-seg" id="swCs"></div>
-        </div>
-      </div>
-      <div class="controls">
-        <button class="btn primary" id="swStart">ابدأ</button>
-        <button class="btn ghost" id="swLap" disabled>لفة</button>
-        <button class="btn ghost" id="swReset">تصفير</button>
-      </div>
-      <ul class="laps" id="laps"></ul>
-    </section>
-
-    <!-- ================= ALARM ================= -->
-    <section class="panel" id="panel-alarm" role="tabpanel" hidden>
-      <div class="alarm-clock">
-        <div class="seg-row" id="alarmClock"></div>
-        <span class="alarm-clock-label">الساعة دلوقتي</span>
-      </div>
-
-      <div class="alarm-form">
-        <div class="unit">
-          <input id="alarmH" type="number" inputmode="numeric" min="0" max="23" step="1" value="7" aria-label="ساعة المنبه">
-          <span>ساعة</span>
-        </div>
-        <span class="settime-colon">:</span>
-        <div class="unit">
-          <input id="alarmM" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="دقيقة المنبه">
-          <span>دقيقة</span>
-        </div>
-        <label class="field grow">
-          <span>الاسم (اختياري)</span>
-          <input type="text" id="alarmLabel" placeholder="مذاكرة" maxlength="40">
-        </label>
-        <button class="btn primary" id="alarmAdd">إضافة منبه</button>
-      </div>
-      <div class="quick">
-        <button class="chip" data-quick="5">بعد ٥ د</button>
-        <button class="chip" data-quick="10">بعد ١٠ د</button>
-        <button class="chip" data-quick="30">بعد ٣٠ د</button>
-        <button class="chip" data-quick="60">بعد ساعة</button>
-      </div>
-      <ul class="alarm-list" id="alarmList"></ul>
-      <p class="empty" id="alarmEmpty">مفيش منبهات لسه. اكتب أي ساعة ودقيقة فوق واضغط «إضافة منبه».</p>
-    </section>
-
-  </main>
-
-  <footer class="statusbar">
-    <span class="status" id="statusText">جاهز</span>
-    <button class="link-btn" id="notifyBtn">تشغيل الإشعارات</button>
-  </footer>
-</div>
-
-<!-- ============ MINI WIDGET (moves into Picture-in-Picture window) ============ -->
-<div class="mini" id="miniRoot" hidden>
-  <div class="mini-head">
-    <span class="mini-label" id="miniLabel">مؤقت</span>
-    <button class="mini-x" id="miniClose" title="إغلاق" aria-label="إغلاق">✕</button>
-  </div>
-  <div class="seg-row mini-digits" id="miniDigits"></div>
-  <div class="mini-controls">
-    <button class="mini-btn" id="miniToggle" aria-label="تشغيل/إيقاف">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-    </button>
-    <button class="mini-btn" id="miniReset" aria-label="تصفير">
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path>
+        <circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V12l3 2"></path>
       </svg>
-    </button>
+    </span>
+    <span class="brand-name">Study Timer</span>
+    <span class="ver" id="webVer">v1.4.1</span>
   </div>
-  <div class="mini-bar"><span id="miniBar"></span></div>
+  <button class="btn ghost sm" id="installBtn" hidden>Install app</button>
+</header>
+
+<div class="dl" id="dlBar">
+  <div class="dl-meta">
+    <span class="dl-title">Windows app</span>
+    <span class="dl-ver" id="dlVer">Version 1.0.4</span>
+    <span class="dl-sub" id="dlSub">Windows 10/11 · 64-bit · 116 MB</span>
+  </div>
+  <a class="btn primary dl-btn" id="dlBtn"
+     href="https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.4/Study-Timer-Setup-1.0.4.exe" download>
+    Download for Windows — v1.0.4 (116 MB)
+  </a>
 </div>
 
-<script src="app.js?v=1.3.3"></script>
+<main class="stage">
+
+  <!-- ============ control panel ============ -->
+  <section class="panel" id="panel">
+    <div class="tabs" id="tabs">
+      <button class="tab is-on" data-mode="timer">Timer</button>
+      <button class="tab" data-mode="stopwatch">Stopwatch</button>
+      <button class="tab" data-mode="alarm">Alarm</button>
+    </div>
+
+    <div class="pane" id="pane-timer">
+      <div class="setrow">
+        <input class="num" id="tH" type="number" min="0" max="23" step="1" value="0" aria-label="hours">
+        <span class="unit">h</span>
+        <input class="num" id="tM" type="number" min="0" max="59" step="1" value="25" aria-label="minutes">
+        <span class="unit">m</span>
+        <input class="num" id="tS" type="number" min="0" max="59" step="1" value="0" aria-label="seconds">
+        <span class="unit">s</span>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="tStart">Start</button>
+        <button class="btn" id="tReset">Reset</button>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-stopwatch" hidden>
+      <div class="btns">
+        <button class="btn primary" id="sStart">Start</button>
+        <button class="btn" id="sReset">Reset</button>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-alarm" hidden>
+      <div class="setrow">
+        <input class="num" id="aH" type="number" min="0" max="23" step="1" value="7" aria-label="alarm hour">
+        <span class="unit">:</span>
+        <input class="num" id="aM" type="number" min="0" max="59" step="1" value="0" aria-label="alarm minute">
+        <button class="btn primary sm" id="aAdd">Add</button>
+      </div>
+      <ul class="alarms" id="alarmList"></ul>
+      <p class="empty" id="alarmEmpty">No alarms yet.</p>
+    </div>
+
+    <div class="foot">
+      <button class="link" id="fsBtn">Full screen</button>
+      <button class="link" id="notifyBtn">Notifications</button>
+      <button class="link stop" id="stopBtn" hidden>Stop alarm</button>
+    </div>
+  </section>
+
+  <!-- ============ display only ============ -->
+  <section class="screen" id="screen">
+    <svg class="ring" id="ring" viewBox="0 0 240 240" aria-hidden="true">
+      <circle class="ring-track" cx="120" cy="120" r="108"></circle>
+      <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="108"
+              stroke-dasharray="678.58" stroke-dashoffset="0"></circle>
+    </svg>
+    <div class="digits" id="digits" role="timer" aria-live="off"></div>
+    <button class="exit-fs" id="exitFs" hidden>Exit full screen</button>
+  </section>
+
+</main>
+
+<script src="app.js?v=1.4.1"></script>
 </body>
 </html>
