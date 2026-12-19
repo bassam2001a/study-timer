@@ -1,5 +1,5 @@
 /* مؤقت المذاكرة — service worker (offline app shell) */
-const VERSION = 'mt-v1.1.0';
+const VERSION = 'mt-v1.1.1';
 const ASSETS = [
   './',
   './index.html',
