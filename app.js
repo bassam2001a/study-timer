@@ -621,7 +621,9 @@
       const size = parseInt((txt.match(/^\s*size:\s*(\d+)/m) || [])[1] || '0', 10);
       if (!v) return;
       const mb = size ? Math.round(size / 1048576) : null;
-      const file = 'updates/Study-Timer-Setup-' + v + '.exe';
+      // the manifest carries the real download URL (GitHub release asset or a local file)
+      const u = (txt.match(/url:\s*(\S+)/) || [])[1];
+      const file = (u && /^https?:\/\//.test(u)) ? u : 'updates/Study-Timer-Setup-' + v + '.exe';
       btn.href = file;
       btn.textContent = 'Download for Windows — v' + v + (mb ? ' (' + mb + ' MB)' : '');
       ver.textContent = 'Version ' + v;

@@ -1,8 +1,8 @@
-version: 1.0.2
+version: 1.0.3
 files:
-  - url: Study-Timer-Setup-1.0.2.exe
-    sha512: p7Dwo1UP1JOlEdEccNnw0MbBdun6YmSCaFuPDYg49+h7fhdAybCshWpXIwAshU2SoQefO02nsqxE7UJTY9D/hg==
-    size: 82252378
-path: Study-Timer-Setup-1.0.2.exe
-sha512: p7Dwo1UP1JOlEdEccNnw0MbBdun6YmSCaFuPDYg49+h7fhdAybCshWpXIwAshU2SoQefO02nsqxE7UJTY9D/hg==
-releaseDate: '2026-12-19T10:48:07.497Z'
+  - url: https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.3/Study-Timer-Setup-1.0.3.exe
+    sha512: UiDiIgrtqQd27iN7XBeKmIqv04XG4B7n8XQEB+tURCssTkczqNNujOntKgM8WglRLvJKTyY+OiYeh+BOaWMuEg==
+    size: 122074383
+path: https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.3/Study-Timer-Setup-1.0.3.exe
+sha512: UiDiIgrtqQd27iN7XBeKmIqv04XG4B7n8XQEB+tURCssTkczqNNujOntKgM8WglRLvJKTyY+OiYeh+BOaWMuEg==
+releaseDate: '2026-12-19T10:55:21.445Z'
