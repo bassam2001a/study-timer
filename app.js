@@ -173,7 +173,6 @@
     document.querySelectorAll('#presets .chip').forEach((c) => {
       c.classList.toggle('is-active', Number(c.dataset.min) * 60000 === state.timer.duration);
     });
-    syncTimeInputs();
   }
 
   function syncTimeInputs() {
@@ -202,7 +201,7 @@
   function resetTimer() {
     const t = state.timer;
     t.running = false; t.endsAt = 0; t.remaining = t.duration;
-    save(); renderAll(); setStatus('جاهز');
+    save(); renderAll(); syncTimeInputs(); setStatus('جاهز');
   }
 
   function setDuration(ms, opts = {}) {
@@ -212,7 +211,7 @@
       t.remaining = t.duration;
       t.running = false; t.endsAt = 0;
     }
-    save(); renderAll();
+    save(); renderAll(); syncTimeInputs();
   }
 
   function readTimeInputs() {
@@ -586,6 +585,7 @@
     window.addEventListener('focus', renderAll);
 
     renderAll();
+    syncTimeInputs();
     setInterval(tick, 200);
 
     // PWA
