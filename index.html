@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مؤقت — تايمر المذاكرة</title>
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#0b0a09">
 <meta name="description" content="تايمر مذاكرة: مؤقت، ساعة إيقاف، منبه. يشتغل بدون إنترنت ويتثبت كبرنامج.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -56,7 +56,7 @@
           <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="108"
                   stroke-dasharray="678.58" stroke-dashoffset="0"></circle>
         </svg>
-        <div class="digits" id="timerDigits" role="timer" aria-live="off">25:00</div>
+        <div class="seg-row digits-seg" id="timerDigits" role="timer" aria-live="off"></div>
       </div>
 
       <div class="presets" id="presets">
@@ -67,11 +67,28 @@
         <button class="chip" data-min="60">ساعة</button>
       </div>
 
-      <div class="adjust">
-        <button class="btn ghost sm" id="minusMin" aria-label="ناقص دقيقة">− دقيقة</button>
-        <span class="adjust-label" id="durationLabel">٢٥:٠٠</span>
-        <button class="btn ghost sm" id="plusMin" aria-label="زائد دقيقة">+ دقيقة</button>
+      <!-- إدخال وقت مخصص -->
+      <div class="settime">
+        <div class="unit">
+          <input id="inH" type="number" inputmode="numeric" min="0" max="23" step="1" value="0" aria-label="ساعات">
+          <span>ساعة</span>
+        </div>
+        <span class="settime-colon">:</span>
+        <div class="unit">
+          <input id="inM" type="number" inputmode="numeric" min="0" max="59" step="1" value="25" aria-label="دقايق">
+          <span>دقيقة</span>
+        </div>
+        <span class="settime-colon">:</span>
+        <div class="unit">
+          <input id="inS" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="ثواني">
+          <span>ثانية</span>
+        </div>
+        <div class="settime-actions">
+          <button class="btn ghost sm" id="stepDown" aria-label="ناقص">−</button>
+          <button class="btn ghost sm" id="stepUp" aria-label="زائد">+</button>
+        </div>
       </div>
+      <p class="hint">اكتب أي وقت تحبه فوق، أو دوس على المدة الجاهزة. الـ − و + بيعدّلوا دقيقة دقيقة.</p>
 
       <div class="controls">
         <button class="btn primary" id="timerStart">ابدأ</button>
@@ -82,7 +99,10 @@
     <!-- ================= STOPWATCH ================= -->
     <section class="panel" id="panel-stopwatch" role="tabpanel" hidden>
       <div class="big-wrap">
-        <div class="digits digits-sw" id="swDigits" role="timer">00:00<span class="cs">.00</span></div>
+        <div class="sw-display">
+          <div class="seg-row digits-sw" id="swDigits" role="timer"></div>
+          <div class="seg-row digits-sw cs-seg" id="swCs"></div>
+        </div>
       </div>
       <div class="controls">
         <button class="btn primary" id="swStart">ابدأ</button>
@@ -94,19 +114,35 @@
 
     <!-- ================= ALARM ================= -->
     <section class="panel" id="panel-alarm" role="tabpanel" hidden>
+      <div class="alarm-clock">
+        <div class="seg-row" id="alarmClock"></div>
+        <span class="alarm-clock-label">الساعة دلوقتي</span>
+      </div>
+
       <div class="alarm-form">
-        <label class="field">
-          <span>الوقت</span>
-          <input type="time" id="alarmTime" value="07:00" step="60">
-        </label>
+        <div class="unit">
+          <input id="alarmH" type="number" inputmode="numeric" min="0" max="23" step="1" value="7" aria-label="ساعة المنبه">
+          <span>ساعة</span>
+        </div>
+        <span class="settime-colon">:</span>
+        <div class="unit">
+          <input id="alarmM" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="دقيقة المنبه">
+          <span>دقيقة</span>
+        </div>
         <label class="field grow">
           <span>الاسم (اختياري)</span>
           <input type="text" id="alarmLabel" placeholder="مذاكرة" maxlength="40">
         </label>
         <button class="btn primary" id="alarmAdd">إضافة منبه</button>
       </div>
+      <div class="quick">
+        <button class="chip" data-quick="5">بعد ٥ د</button>
+        <button class="chip" data-quick="10">بعد ١٠ د</button>
+        <button class="chip" data-quick="30">بعد ٣٠ د</button>
+        <button class="chip" data-quick="60">بعد ساعة</button>
+      </div>
       <ul class="alarm-list" id="alarmList"></ul>
-      <p class="empty" id="alarmEmpty">مفيش منبهات لسه. ضيف وقت فوق.</p>
+      <p class="empty" id="alarmEmpty">مفيش منبهات لسه. اكتب أي ساعة ودقيقة فوق واضغط «إضافة منبه».</p>
     </section>
 
   </main>
@@ -123,7 +159,7 @@
     <span class="mini-label" id="miniLabel">مؤقت</span>
     <button class="mini-x" id="miniClose" title="إغلاق" aria-label="إغلاق">✕</button>
   </div>
-  <div class="mini-digits" id="miniDigits">25:00</div>
+  <div class="seg-row mini-digits" id="miniDigits"></div>
   <div class="mini-controls">
     <button class="mini-btn" id="miniToggle" aria-label="تشغيل/إيقاف">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
