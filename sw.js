@@ -1,5 +1,5 @@
 /* مؤقت المذاكرة — service worker (offline app shell) */
-const VERSION = 'mt-v1.2.0';
+const VERSION = 'mt-v1.3.0';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // never cache installers / update manifests (tens of MB, must always be fresh)
+  if (new URL(req.url).pathname.includes('/updates/')) return;
 
   // Network first, cache as the offline fallback: a new release always wins,
   // and the app still opens with no connection.

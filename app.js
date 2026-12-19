@@ -606,3 +606,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* ---------- Windows download: keep the label in sync with the published build ---------- */
+(function syncDownload(){
+  const bar = document.getElementById('dlBar');
+  const btn = document.getElementById('dlBtn');
+  const ver = document.getElementById('dlVer');
+  const sub = document.getElementById('dlSub');
+  if (!bar || !btn) return;
+  fetch('updates/latest.yml?t=' + Date.now(), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.text() : Promise.reject(new Error('no manifest'))))
+    .then((txt) => {
+      const v = (txt.match(/^\s*version:\s*([\w.\-]+)/m) || [])[1];
+      const size = parseInt((txt.match(/^\s*size:\s*(\d+)/m) || [])[1] || '0', 10);
+      if (!v) return;
+      const mb = size ? Math.round(size / 1048576) : null;
+      const file = 'updates/Study-Timer-Setup-' + v + '.exe';
+      btn.href = file;
+      btn.textContent = 'Download for Windows — v' + v + (mb ? ' (' + mb + ' MB)' : '');
+      ver.textContent = 'Version ' + v;
+      if (sub && mb) sub.textContent = 'Windows 10/11 · 64-bit · ' + mb + ' MB';
+    })
+    .catch(() => { /* offline: keep the baked-in label */ });
+})();
