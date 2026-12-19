@@ -1,8 +1,8 @@
-version: 1.0.5
+version: 1.0.6
 files:
-  - url: https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.5/Study-Timer-Setup-1.0.5.exe
-    sha512: PPsei+1ynZ6dQLTdICXpmiEcvxNj76pWV34IpWq5f4EbGtARgMC55fk5BVCY9ZQv3N8t+oORkqytdX2SUp7yUQ==
-    size: 122061144
-path: https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.5/Study-Timer-Setup-1.0.5.exe
-sha512: PPsei+1ynZ6dQLTdICXpmiEcvxNj76pWV34IpWq5f4EbGtARgMC55fk5BVCY9ZQv3N8t+oORkqytdX2SUp7yUQ==
-releaseDate: '2026-12-19T12:43:32.963Z'
+  - url: https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.6/Study-Timer-Setup-1.0.6.exe
+    sha512: HhdV2PMfP8bS4zeOq25v11rxsQ9U4zHmxrc/Y154ZmtaFGtyZrOVB2E48Xm53fAI1oiIdGK+jYLzYYh15bOBAg==
+    size: 122061304
+path: https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.6/Study-Timer-Setup-1.0.6.exe
+sha512: HhdV2PMfP8bS4zeOq25v11rxsQ9U4zHmxrc/Y154ZmtaFGtyZrOVB2E48Xm53fAI1oiIdGK+jYLzYYh15bOBAg==
+releaseDate: '2026-12-19T19:24:05.777Z'
