@@ -1,8 +1,8 @@
-version: 1.0.0
+version: 1.0.1
 files:
-  - url: Study-Timer-Setup-1.0.0.exe
-    sha512: QazlNQgGGqVkbIZZXwQJdW9Glt8IVMuBHjXY32zU282E3YOUKZZOkoQMd01qUEYsCB5nlRgNR70CSNZ1BYFSjQ==
-    size: 82252121
-path: Study-Timer-Setup-1.0.0.exe
-sha512: QazlNQgGGqVkbIZZXwQJdW9Glt8IVMuBHjXY32zU282E3YOUKZZOkoQMd01qUEYsCB5nlRgNR70CSNZ1BYFSjQ==
-releaseDate: '2026-12-19T10:28:38.198Z'
+  - url: Study-Timer-Setup-1.0.1.exe
+    sha512: kJYr1YvmSELMxsEhApeM07tOh/xrIFouAJolWR92k5CpOtmsBMtzDYLjYmSA7MNMDUcG1Ndh7nKhw38f8KfrsA==
+    size: 82252238
+path: Study-Timer-Setup-1.0.1.exe
+sha512: kJYr1YvmSELMxsEhApeM07tOh/xrIFouAJolWR92k5CpOtmsBMtzDYLjYmSA7MNMDUcG1Ndh7nKhw38f8KfrsA==
+releaseDate: '2026-12-19T10:33:08.716Z'
