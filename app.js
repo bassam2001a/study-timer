@@ -127,7 +127,8 @@
     const showRing = s.mode === 'timer' && typeof s.progress === 'number';
     ring.classList.toggle('hidden', !showRing);
     if (showRing) ringFill.setAttribute('stroke-dashoffset', String(C * (1 - s.progress)));
-    screenEl.classList.toggle('paused', !!s.paused && s.mode !== 'alarm');
+    const idle = (s.mode === 'timer' && s.progress >= 1) || (s.mode === 'stopwatch' && /^00:00/.test(s.text));
+    screenEl.classList.toggle('paused', !!s.paused && s.mode !== 'alarm' && !idle);
   }
 
   /* ---------------- render panel ---------------- */
