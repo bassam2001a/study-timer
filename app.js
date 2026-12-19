@@ -204,9 +204,11 @@
     save(); renderAll(); syncTimeInputs(); setStatus('جاهز');
   }
 
+  const MAX_MS = (23 * 3600 + 59 * 60 + 59) * 1000; // 23:59:59
+
   function setDuration(ms, opts = {}) {
     const t = state.timer;
-    t.duration = Math.max(1000, Math.min(23 * 3600 + 59 * 60 + 59, Math.round(ms / 1000) * 1000));
+    t.duration = Math.max(1000, Math.min(MAX_MS, Math.round(ms / 1000) * 1000));
     if (!opts.keepRunning) {
       t.remaining = t.duration;
       t.running = false; t.endsAt = 0;
