@@ -232,6 +232,8 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
 .mini-btn:hover{background:rgba(255,255,255,.09);color:#fff}
 .mini-btn svg{width:15px;height:15px}
 .mini-btn.primary{background:var(--accent);border-color:var(--accent);color:#08110d}
+.mini-bar{height:3px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:2px}
+.mini-bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s linear}
 
 /* picture-in-picture document */
 body.pip{background:#0d141b;display:block;margin:0;overflow:hidden}

@@ -289,6 +289,13 @@
       ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>'
       : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>';
     toggle.classList.toggle('primary', !d.running);
+    const bar = $('miniBar');
+    if (bar) {
+      const pct = d.tab === 'timer' && state.timer.duration
+        ? Math.max(0, Math.min(100, (timerRemaining() / state.timer.duration) * 100))
+        : 100;
+      bar.style.width = pct.toFixed(1) + '%';
+    }
     if (bc) bc.postMessage({ type: 'state', ...d });
   }
 
@@ -338,6 +345,9 @@
     const apply = (d) => {
       $('miniLabel').textContent = d.label;
       $('miniDigits').textContent = d.digits;
+      const bar2 = document.getElementById('miniBar');
+      if (bar2) bar2.style.width = (d.pct != null ? d.pct : (d.running ? 100 : 100)) + '%';
+      $('miniToggle').classList.toggle('primary', !d.running);
       $('miniToggle').innerHTML = d.running
         ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>'
         : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>';
