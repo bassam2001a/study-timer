@@ -1,5 +1,5 @@
 /* مؤقت المذاكرة — service worker (offline app shell) */
-const VERSION = 'mt-v1.1.3';
+const VERSION = 'mt-v1.2.0';
 const ASSETS = [
   './',
   './index.html',
@@ -27,28 +27,18 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
 
-  // Pages (HTML) go to the network first so a new release shows up right away,
-  // falling back to the cached copy when offline.
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put('./index.html', copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  // Everything else is cache-first (fast and offline-safe).
+  // Network first, cache as the offline fallback: a new release always wins,
+  // and the app still opens with no connection.
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
+    fetch(req).then((res) => {
+      const copy = res.clone();
+      caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
+      return res;
+    }).catch(async () => {
+      const hit = await caches.match(req, { ignoreSearch: true });
       if (hit) return hit;
-      return fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        return res;
-      });
+      if (req.mode === 'navigate') return caches.match('./index.html');
+      return Response.error();
     })
   );
 });
