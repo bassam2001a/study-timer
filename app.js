@@ -1,4 +1,4 @@
-/* Study Timer — web app (v1.0.5)
+/* Study Timer — web app (v1.0.7)
    One engine: the control panel drives a display-only screen.
    Countdown, stopwatch and alarm. State survives reloads and works offline. */
 (() => {
@@ -10,31 +10,38 @@
   /* ---------------- 7-segment ---------------- */
   const SEG = { 0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg' };
   const SEG_LINES = {
-    a:'11,9 49,9', f:'9,11 9,49', b:'51,11 51,49',
-    g:'11,55 49,55', e:'9,61 9,99', c:'51,61 51,99', d:'11,101 49,101'
+    a:[11,9,49,9], f:[9,11,9,49], b:[51,11,51,49],
+    g:[11,55,49,55], e:[9,61,9,99], c:[51,61,51,99], d:[11,101,49,101]
   };
+  const HORIZ = { a:1, g:1, d:1 };
   function segCharSVG(ch) {
-    if (ch === ':') return '<svg class="seg colon" viewBox="0 0 26 110" aria-hidden="true"><circle class="dot" cx="13" cy="36" r="6.2"></circle><circle class="dot" cx="13" cy="74" r="6.2"></circle></svg>';
-    if (ch === '.') return '<svg class="seg dotsep" viewBox="0 0 26 110" aria-hidden="true"><circle class="dot" cx="13" cy="96" r="6.2"></circle></svg>';
+    if (ch === ':') return '<svg class="seg colon" viewBox="0 0 26 110" aria-hidden="true"><circle class="dot" cx="13" cy="36" r="6.4"></circle><circle class="dot" cx="13" cy="74" r="6.4"></circle></svg>';
+    if (ch === '.') return '<svg class="seg dotsep" viewBox="0 0 26 110" aria-hidden="true"><circle class="dot" cx="13" cy="96" r="6.4"></circle></svg>';
     if (!/[0-9]/.test(ch)) return '<svg class="seg" viewBox="0 0 60 110" aria-hidden="true"></svg>';
-    const lines = Object.keys(SEG_LINES).map((k) => {
-      const [x1,y1,x2,y2] = SEG_LINES[k].split(/[ ,]+/);
-      return `<line class="sg" data-s="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"></line>`;
+    // one segment = darker side face + silver face + a thin top light; unlit segments are not drawn at all
+    const groups = Object.keys(SEG_LINES).map((k) => {
+      const [x1, y1, x2, y2] = SEG_LINES[k];
+      const ox = HORIZ[k] ? 0 : -2.1, oy = HORIZ[k] ? -2.1 : 0;
+      return `<g class="sg" data-s="${k}">` +
+        `<line class="sh" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"></line>` +
+        `<line class="fc" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"></line>` +
+        `<line class="hl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" transform="translate(${ox},${oy})"></line>` +
+        `</g>`;
     }).join('');
-    return `<svg class="seg" viewBox="0 0 60 110" aria-hidden="true">${lines}</svg>`;
+    return `<svg class="seg" viewBox="0 0 60 110" aria-hidden="true">${groups}</svg>`;
   }
   function renderSeg(el, text) {
     if (!el) return;
     const chars = String(text).split('');
     const key = chars.map((c) => (/[0-9]/.test(c) ? 'd' : c)).join('');
-    if (el.dataset.key !== key) { el.innerHTML = chars.map(segCharSVG).join(''); el.dataset.key = key; }
+    if (el.dataset.key !== key) { el.innerHTML = chars.map(segCharSVG).join(''); el.dataset.key = key; el.dataset.text = String(text); }
     const nodes = el.children;
     for (let i = 0; i < chars.length; i++) {
       const c = chars[i], node = nodes[i];
       if (!node) continue;
       if (/[0-9]/.test(c)) {
         const on = SEG[c];
-        node.querySelectorAll('.sg').forEach((l) => l.classList.toggle('on', on.includes(l.dataset.s)));
+        node.querySelectorAll('.sg').forEach((g) => g.classList.toggle('on', on.includes(g.dataset.s)));
       } else {
         node.querySelectorAll('.dot').forEach((d) => d.classList.add('on'));
       }
@@ -106,8 +113,24 @@
   }
 
   /* ---------------- display ---------------- */
-  const digits = $('digits'), screenEl = $('screen'), ring = $('ring'), ringFill = $('ringFill'), exitFs = $('exitFs');
-  const C = 2 * Math.PI * 108;
+  const digits = $('digits'), screenEl = $('screen'), exitFs = $('exitFs');
+
+  /* the number alone, as big as the box allows */
+  const EM = { digit: 60 / 110, colon: 0.36, dot: 0.2 };
+  let fitSig = '';
+  function fit() {
+    if (!digits || !screenEl) return;
+    const text = digits.dataset.text || '00:00';
+    let em = 0;
+    for (const c of text) em += c === ':' ? EM.colon : c === '.' ? EM.dot : EM.digit;
+    if (!em) return;
+    const w = screenEl.clientWidth, h = screenEl.clientHeight;
+    const sig = em + '|' + w + '|' + h;
+    if (sig === fitSig) return;
+    fitSig = sig;
+    const size = Math.max(16, Math.min((w * 0.94) / em, h * 0.82));
+    digits.style.fontSize = (Math.round(size * 10) / 10) + 'px';
+  }
 
   function displayState() {
     if (st.mode === 'timer') {
@@ -124,9 +147,7 @@
   function renderDisplay() {
     const s = displayState();
     renderSeg(digits, s.text);
-    const showRing = s.mode === 'timer' && typeof s.progress === 'number';
-    ring.classList.toggle('hidden', !showRing);
-    if (showRing) ringFill.setAttribute('stroke-dashoffset', String(C * (1 - s.progress)));
+    fit();
     const idle = (s.mode === 'timer' && s.progress >= 1) || (s.mode === 'stopwatch' && /^00:00/.test(s.text));
     screenEl.classList.toggle('paused', !!s.paused && s.mode !== 'alarm' && !idle);
   }
@@ -234,8 +255,11 @@
     setTimeout(renderDisplay, 60);
   }
   document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) { document.body.classList.remove('fs'); exitFs.hidden = true; renderDisplay(); }
+    if (!document.fullscreenElement) { document.body.classList.remove('fs'); exitFs.hidden = true; }
+    setTimeout(() => { fit(); renderDisplay(); }, 80);
   });
+  window.addEventListener('resize', () => { fit(); requestAnimationFrame(fit); });
+  if (window.ResizeObserver) { try { new ResizeObserver(() => fit()).observe(screenEl); } catch (e) {} }
   exitFs.addEventListener('click', (e) => { e.stopPropagation(); setFs(false); });
   screenEl.addEventListener('dblclick', () => setFs(true));
 

@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=1.0.6">
+<link rel="stylesheet" href="styles.css?v=1.0.7">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
       </svg>
     </span>
     <span class="brand-name">Study Timer</span>
-    <span class="ver" id="webVer">v1.0.6</span>
+    <span class="ver" id="webVer">v1.0.7</span>
   </div>
   <button class="btn ghost sm" id="installBtn" hidden>Install app</button>
 </header>
@@ -30,12 +30,12 @@
 <div class="dl" id="dlBar">
   <div class="dl-meta">
     <span class="dl-title">Windows app</span>
-    <span class="dl-ver" id="dlVer">Version 1.0.6</span>
-    <span class="dl-sub" id="dlSub">Windows 10/11 · 64-bit · 116 MB</span>
+    <span class="dl-ver" id="dlVer">Version 1.0.7</span>
+    <span class="dl-sub" id="dlSub">Windows 10/11 · 64-bit · 117 MB</span>
   </div>
   <a class="btn primary dl-btn" id="dlBtn"
-     href="https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.6/Study-Timer-Setup-1.0.6.exe" download>
-    Download for Windows — v1.0.6 (116 MB)
+     href="https://github.com/bassam2001a/study-timer-desktop/releases/download/v1.0.7/Study-Timer-Setup-1.0.7.exe" download>
+    Download for Windows — v1.0.7 (117 MB)
   </a>
 </div>
 
@@ -91,10 +91,18 @@
 
   <!-- ============ display only ============ -->
   <section class="screen" id="screen">
-    <svg class="ring" id="ring" viewBox="0 0 240 240" aria-hidden="true">
-      <circle class="ring-track" cx="120" cy="120" r="108"></circle>
-      <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="108"
-              stroke-dasharray="678.58" stroke-dashoffset="0"></circle>
+    <svg class="svgdefs" aria-hidden="true" width="0" height="0" focusable="false">
+      <defs>
+        <linearGradient id="silver" x1="0" y1="0" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".10" stop-color="#f0f5f9"/>
+          <stop offset=".33" stop-color="#c6cfd8"/>
+          <stop offset=".50" stop-color="#98a3ad"/>
+          <stop offset=".63" stop-color="#d8e0e7"/>
+          <stop offset=".86" stop-color="#aab4bd"/>
+          <stop offset="1" stop-color="#79828c"/>
+        </linearGradient>
+      </defs>
     </svg>
     <div class="digits" id="digits" role="timer" aria-live="off"></div>
     <button class="exit-fs" id="exitFs" hidden>Exit full screen</button>
@@ -102,6 +110,6 @@
 
 </main>
 
-<script src="app.js?v=1.0.6"></script>
+<script src="app.js?v=1.0.7"></script>
 </body>
 </html>

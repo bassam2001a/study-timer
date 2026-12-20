@@ -102,22 +102,19 @@ body{
   background:radial-gradient(700px 420px at 50% 0%, #17181a 0%, transparent 65%), var(--card-2);
   overflow:hidden;
 }
-.ring{position:absolute;inset:0;margin:auto;width:min(70vh,70vw);height:min(70vh,70vw);
-  transform:rotate(-90deg);pointer-events:none}
-.ring-track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:6}
-.ring-fill{fill:none;stroke:rgba(238,242,246,.55);stroke-width:6;stroke-linecap:round;
-  transition:stroke-dashoffset .25s linear;filter:drop-shadow(0 0 6px rgba(238,242,246,.25))}
-.ring.hidden{display:none}
 .digits{display:flex;align-items:center;justify-content:center;direction:ltr;line-height:1;
-  font-size:min(26vh,14vw);z-index:1}
+  font-size:min(26vh,14vw);z-index:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
 .seg{height:1em;width:auto;display:block;flex:none;overflow:visible}
-.seg.colon{height:1em;width:.24em;margin:0 .04em}
+.seg.colon{height:1em;width:.26em;margin:0 .05em}
 .seg.dotsep{height:1em;width:.2em}
-.sg{stroke:var(--seg-off);stroke-width:9;stroke-linecap:round}
-.sg.on{stroke:var(--seg-on);filter:drop-shadow(0 0 10px rgba(238,242,246,.45))}
-.dot{fill:var(--seg-off)}
-.dot.on{fill:var(--seg-on);filter:drop-shadow(0 0 8px rgba(238,242,246,.45))}
-.screen.paused .sg.on,.screen.paused .dot.on{opacity:.72;filter:none}
+/* one segment = darker side face + silver face + a thin top light; unlit segments stay invisible */
+.sg{opacity:0;transition:opacity .1s linear}
+.sg.on{opacity:1}
+.sg .sh{stroke:#2f353c;stroke-width:9.6;stroke-linecap:round;transform:translateY(2.8px)}
+.sg .fc{stroke:url(#silver);stroke-width:8;stroke-linecap:round}
+.sg .hl{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}
+.dot{fill:url(#silver);filter:drop-shadow(0 2px 1px rgba(0,0,0,.65))}
+.screen.paused .sg.on{opacity:.9}
 .exit-fs{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
   padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.62);
@@ -129,11 +126,8 @@ body.fs .topbar,body.fs .dl,body.fs .panel{display:none}
 body.fs{padding:0;max-width:none;gap:0;background:#0b0a09}
 body.fs .stage{grid-template-columns:1fr;gap:0}
 body.fs .screen{min-height:100vh;border:0;border-radius:0;background:#0b0a09}
-body.fs .digits{font-size:min(30vh,24vw)}
-body.fs .ring{width:min(78vh,78vw);height:min(78vh,78vw)}
+body.fs .screen{min-height:100vh}
 .screen:fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:#0b0a09}
-.screen:fullscreen .digits{font-size:min(30vh,24vw)}
-.screen:fullscreen .ring{width:min(78vh,78vw);height:min(78vh,78vw)}
 
 /* ---------- phones ---------- */
 @media (max-width:560px){
@@ -161,8 +155,6 @@ body.fs .ring{width:min(78vh,78vw);height:min(78vh,78vw)}
   .alarms .sw.on::after{left:16px}
   .alarms .del{padding:6px 4px;font-size:14px}
   .screen{min-height:42vh;border-radius:14px}
+  .screen{padding:0}
   .digits{font-size:min(19vh,29vw)}
-  .ring{width:min(38vh,86vw);height:min(38vh,86vw)}
-  body.fs .digits{font-size:min(22vh,26vw)}
-  body.fs .ring{width:min(60vh,92vw);height:min(60vh,92vw)}
 }
