@@ -1,4 +1,4 @@
-/* Study Timer — web app (v1.0.8)
+/* Study Timer — web app (v1.0.9)
    One engine: the control panel drives a display-only screen.
    Countdown, stopwatch and alarm. State survives reloads and works offline. */
 (() => {
@@ -115,21 +115,21 @@
   /* ---------------- display ---------------- */
   const digits = $('digits'), screenEl = $('screen'), exitFs = $('exitFs');
 
-  /* the number alone, as big as the box allows */
-  const EM = { digit: 60 / 110, colon: 0.36, dot: 0.2 };
+  /* the number alone, fitted to the box with a clear margin on every side */
   let fitSig = '';
   function fit() {
     if (!digits || !screenEl) return;
-    const text = digits.dataset.text || '00:00';
-    let em = 0;
-    for (const c of text) em += c === ':' ? EM.colon : c === '.' ? EM.dot : EM.digit;
-    if (!em) return;
-    const w = screenEl.clientWidth, h = screenEl.clientHeight;
-    const sig = em + '|' + w + '|' + h;
+    const w0 = screenEl.clientWidth, h0 = screenEl.clientHeight;
+    const sig = w0 + '|' + h0 + '|' + (digits.dataset.text || '');
     if (sig === fitSig) return;
     fitSig = sig;
-    const size = Math.max(16, Math.min((w * 0.94) / em, h * 0.82));
-    digits.style.fontSize = (Math.round(size * 10) / 10) + 'px';
+    digits.style.fontSize = '100px';
+    const w = digits.scrollWidth || 1, h = digits.scrollHeight || 1;
+    const availW = Math.max(60, w0 * 0.88);
+    const availH = Math.max(60, h0 * 0.74);
+    const scale = Math.min(availW / w, availH / h);
+    if (!isFinite(scale) || scale <= 0) return;
+    digits.style.fontSize = Math.max(14, Math.round(100 * scale * 10) / 10) + 'px';
   }
 
   function displayState() {
