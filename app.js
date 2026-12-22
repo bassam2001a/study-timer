@@ -1,4 +1,4 @@
-/* Study Timer — web app (v1.0.7)
+/* Study Timer — web app (v1.0.8)
    One engine: the control panel drives a display-only screen.
    Countdown, stopwatch and alarm. State survives reloads and works offline. */
 (() => {
